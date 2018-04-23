@@ -156,10 +156,10 @@ VALUES
 
 ## Exploring Moovi Application
 #### Note:
-> The Moovi Application is based on retrieving data from TMDb API (https://www.themoviedb.org/documentation/api) and clicking on the _Search Movie_ or _Search Actor_ tab again and again might not give any results if done in swift intervals because of Error Code 429 (Too many request calls). Please be patient while the initial data loads and kindly do not keep switching tabs between _Search Movie_ and _Search Actor_ swiftly as it will result in too many API calls and will retrieve no data. If the data is not loading, it is certainly because of Error Code 429 and to fix this, just go back to the homepage by clicking on the _**Moovi**_ tab on the navigation bar and then try again.
+> The Moovi Application is based on retrieving data from TMDb API (https://www.themoviedb.org/documentation/api) and clicking on the _Search Movie_ or _Search Actor_ tab again and again might not give any results if done in swift intervals because of _**Error Code 429**_ (Too many request calls to API). Please be patient while the initial data loads and kindly do not keep switching tabs between _Search Movie_ and _Search Actor_ swiftly as it will result in too many API calls and will retrieve no data. If the data is not loading, it is certainly because of _**Error Code 429**_ and **to fix this, just go back to the homepage by clicking on the _**Moovi**_ tab on the navigation bar and then try again**.
 > In case of any loading problems, please clear browser cache or open the localhost URL in incognito page.
 
-### Anonymous User Functionalities 
+### Anonymous 
 * Whenever any anonymous user clicks on the _Search Movie_ tab on the navigation bar, the page loads up with Now Playing movies by default. 
 * Similarly, when anonymous user clicks on _Search Actor_ tab on the navigation bar, the page loads up showing the most popular actors.
 ***
@@ -172,7 +172,7 @@ VALUES
 * If the anonymous user wants to recommend/review, follow another user/actor or like/dislike any movie or recruit an actor, he/she can navigate to the Login tab in the navigation bar and login as either Fan/Critic/Advertisement Recruiter/Theatre Manager.
 
 ### Fan
-* After logging in as the Fan, you will get navigated to the Home Page of the fan, with 6 cards having different functionalities. Initially, you might not see any data when you click on any card as the user data is empty. In order to view the data, you will need to populate the user data.
+* Click on _Login_ tab and login as fan by entering username and password and "Fan" datatype. After logging in as the Fan, you will get navigated to the Home Page of the fan, with 6 cards having different functionalities. Initially, you might not see any data when you click on any card as the user data is empty. In order to view the data, you will need to populate the user data.
 ***
 > [USER SEARCHES FOR A LIST OF DOMAIN OBJECTS THAT MATCH A CRITERIA]
 * Click on _Search Movie_ tab. The page will be loaded with the Now Playing movies and you can search the movie by title too.
@@ -201,7 +201,7 @@ VALUES
 * Click on _Logout_ tab to continue as another user.
 
 ### Critic
-* Login as Critic, and you will be navigated to your Home Page which will show you 3 cards having different functionalities 
+* Click on _Login_ tab and login as critic by entering username and password and "Critic" datatype. After Logging in as Critic, you will be navigated to your Home Page which will show you 3 cards having different functionalities 
 * Click on _Search Movie_ tab. After the page has loaded with the Now Playing movies, you can recommend or write reviews for any movie out of the ones already loaded or you can search for any movie and recommend or write reviews for the movie.
 ***
 > [USER RELATED TO A DOMAIN OBJECT]
@@ -219,7 +219,7 @@ You can also click on `Your Followers` to see all the fans who follow you.
 * Click on _Logout_ tab to continue as another user.
 
 ### Advertisement Recruiter
-* Login as Advertisement Recruiter, and you will be navigated to your Home Page which will show you a card in which you can see the actors you have recruited, which is initially empty.
+* Click on _Login_ tab and login as Ad-recruiter by entering username and password and "Advertisement Recruiter" datatype. After logging in as Advertisement Recruiter, you will be navigated to your Home Page which will show you a card in which you can see the actors you have recruited, which is initially empty.
 ***
 > [USER RELATED TO A DOMAIN OBJECT]
 * When you click on _Search Actor_, you can recruit the already loaded popular actors by clicking the `Recruit` button or search for actors of your likings and recruit them.
@@ -233,7 +233,7 @@ You can also click on `Your Followers` to see all the fans who follow you.
 * Click on _Logout_ tab to continue as another user.
 
 ### Theatre Manager
-* Login as Theatre Manager, and you will be navigated to your Home Page which will show you a card in which you can see the theatres you are managing, which is initially empty.
+* Click on _Login_ tab and login as theatre manager by entering username and password and "Theatre Manager" datatype.After logging in as Theatre Manager, you will be navigated to your Home Page which will show you a card in which you can see the theatres you are managing, which is initially empty.
 ***
 > [USER RELATED TO A DOMAIN OBJECT]
 * When you click on _Register a Theatre_, you will be given a form to fill up. You will be asked to enter the name of the theatre, location of the theatre, and the movie which will be showing in the theatre screen. The list of movies which you will be shown in the drop-down is the current now playing movies at this time.
@@ -249,6 +249,24 @@ You can also click on `Your Followers` to see all the fans who follow you.
 ***
 * Click on _Logout_ tab to logout and become an anonymous user again.
 
+### Admin
+* Now login as Admin user by entering admin username and password already in the database and selecting user type as "Admin". Once logged in, you will be presented with 8 cards with all access to every functionality in the Moovi Application.
+* You can see list of fans, critics, ad-recruiters and theatre managers by clicking on the corresponding cards.
+***
+> [AN ADMIN LISTS ALL USERS]
+* Once you click on any card, you can view the data in the tabular format.
+***
+> [ADMIN CREATES A USER]
+* Once you click on the card to list all fans, critics, ad-recruiters and theatre managers, you will see text boxes for input beneath the headings of the table where you can enter data and right horizontally to click on "Add" button to create the new user with respective type. This will reload the view automatically after submission with the updated view of the user created.
+***
+> [ADMIN EDITS A PARTICULAR USER]
+* Once you click on the card to list all fans, critics, ad-recruiters and theatre managers, you will see text boxes for input beneath the headings of the table where you can enter data and right horizontally to click on "Edit" button to edit the existing selected user with respective type. You will then see new text boxes beneath the headings of the table with a static ID field. You can then fill up the respective fields with new data and click on "Submit Changes" button by scrolling horizontally to the right. This will reload the view automatically after submission with the updated view of the user edited.
+***
+> [ADMIN REMOVES A USER]
+* Once you click on the card to list all fans, critics, ad-recruiters and theatre managers, you will see text boxes for input beneath the headings of the table where you can enter data and right horizontally to click on "Delete" button to remove the existing selected user with respective type. This will delete the user from the database permanently and reload the view automatically.
+***
+* Additional functionalities for the Admin are that, he/she can view the list of all movies, actors, reviews, theatre and can Add/Delete/Update in the same fashion as he/she can with the Users. 
+* Admin can also manipulate the relationships between User-User and User-Domain Object. Admin can click on any card that lists the Users and then click on any particular username. He/she will then be redirected to the Home page of that user and Admin can change the various relationships of the User by interacting with the cards on their page. For example, the Admin can list all fans, and click on username of Alice. This will open Alice's homepage for Admin, which will expose the relationship of Alice with other Users and Domain Objects to the Admin. Admin can then change any relationships such as unfollow a followed Actor for Alice.
 ***
 ***
 ## Cardinalities and Enumerations
