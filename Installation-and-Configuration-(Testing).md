@@ -157,24 +157,71 @@ VALUES
 ## Exploring Moovi Application
 #### Note:
 > The Moovi Application is based on retrieving data from TMDb API (https://www.themoviedb.org/documentation/api) and clicking on the _Search Movie_ or _Search Actor_ tab again and again might not give any results if done in swift intervals because of Error Code 429 (Too many request calls). Please be patient while the initial data loads and kindly do not keep switching tabs between _Search Movie_ and _Search Actor_ swiftly as it will result in too many API calls and will retrieve no data. If the data is not loading, it is certainly because of Error Code 429 and to fix this, just go back to the homepage by clicking on the _**Moovi**_ tab on the navigation bar and then try again.
+> In case of any loading problems, please clear browser cache or open the localhost URL in incognito page.
 
 ### Anonymous User Functionalities 
 * Whenever any anonymous user clicks on the _Search Movie_ tab on the navigation bar, the page loads up with Now Playing movies by default. 
 * Similarly, when anonymous user clicks on _Search Actor_ tab on the navigation bar, the page loads up showing the most popular actors. 
 * The MySQL database table `movie` and `actor` get populated and also their relationship in the table `movie_cast` gets populated accordingly. The role of the API is just to fetch and initially populate the tables of MySQL database based on queries by user.
 * The anonymous user can freely browse Movies and Actors and even navigate to their official IMDb link provided corresponding to every movie and actor.
-* The anonymous user can click on any movie title or actor name to view more details about them which is retrieved from the MySQL database as they movies and actors searched have already populated the database tables.
-* If the anonymous user wants to recommend/review, follow another user/actor or like/dislike any movie or recruit an actor, he/she can navigate to the Login tab in navigation bar and login as either Fan/Critic/Advertisement Recruiter/Theatre Manager.
+* The anonymous user can click on any movie title or actor name to view more details about them which is retrieved from the MySQL database as the movies and actors searched have already populated the database tables.
+* If the anonymous user wants to recommend/review, follow another user/actor or like/dislike any movie or recruit an actor, he/she can navigate to the Login tab in the navigation bar and login as either Fan/Critic/Advertisement Recruiter/Theatre Manager.
 
 ### Fan
-* After logging in as the Fan, you will get navigated to the HomePage of the fan, with different cards having different functionalities. Initially, you might not see any data when you click on any card as the user data is empty. In order to view the data, you will need populate the user data.
-* First, click on _Search Movie_ tab. After the page has loaded with the Now Playing movies, you can like or dislike any movie out of the ones already loaded or you can search for any movie and like or dislike the movie.
-* Second, click on _Search Actor_ tab. After the page has loaded with the Most Popular actors, you can follow any actor out of the ones already loaded or you can search for any actor and follow him/her.
+* After logging in as the Fan, you will get navigated to the Home Page of the fan, with 6 cards having different functionalities. Initially, you might not see any data when you click on any card as the user data is empty. In order to view the data, you will need to populate the user data.
+***
+> [USER SEARCHES FOR A LIST OF DOMAIN OBJECTS THAT MATCH A CRITERIA]
+* First, click on _Search Movie_ tab. After the page has loaded with the Now Playing movies, you can like or dislike any movie out of the ones already loaded or you can search for any movie by title and like or dislike the movie.
+* Second, click on _Search Actor_ tab. After the page has loaded with the Most Popular actors, you can follow any actor out of the ones already loaded or you can search for any actor by name and follow him/her.
+***
+> [USER RELATED TO ANOTHER USER]
 * If you have multiple registered users as Fans in your database, you will be able to see all of them in the _Search Fan_ tab and from there on, you can follow them too. Initially, only Alice is a fan, so no data is shown in _Search Fan_ tab.
-* Thrid, click on _Search Critic_ tab to see the list of all the registered critics in the database. Initially you will see Bob as critic. You can follow Bob and any other critic shown in the list.
-* Lastly, you can go to your _Home_ tab and click on any of the card to see the above results reflected.
+* Third, click on _Search Critic_ tab to see the list of all the registered critics in the database. Initially, you will see Bob as a critic. You can follow Bob and any other critic shown in the list.
+***
+* Lastly, you can go to your _Home_ tab and click on any of the cards to see the above results reflected.
+***
+> [A USER VIEWS DETAILS OF A PARTICULAR DOMAIN OBJECT LISTED IN THE SEARCH RESULT]
+* Fan can click on the movie title in the_Search Movie_ tab to see that particular movie's summary and its cast.
+* Similarly, he/she can also click on an actors name in the _Search Actor_ tab to see their biography and the movies the actor was casted in.
+***
+> [USER VIEWS ALL DOMAIN OBJECTS RELATED TO USER]
 * In each of them, you can revert the actions you took eg. you can unfollow an actor or a critic, or remove a liked movie or a disliked movie, etc.
+***
 * Click on _Logout_ tab to continue as another user.
 
 ### Critic
-* 
+* Login as Critic, and you will be navigated to your Home Page which will show you 3 cards having different functionalities 
+* Click on _Search Movie_ tab. After the page has loaded with the Now Playing movies, you can recommend or write reviews for any movie out of the ones already loaded or you can search for any movie and recommend or write reviews for the movie. Once you click on `Write Review` button, you will be navigated to a page with a textbox to write your review and a dropdown to assign a rating to that particular movie. Click on submit to save it to the database.
+***
+> [USER SEARCHES FOR A LIST OF DOMAIN OBJECTS THAT MATCH A CRITERIA]
+* The critic can also search and view details of any actors by name or any movie by title.
+***
+> [USER VIEWS ALL DOMAIN OBJECTS RELATED TO USER]
+* Then, navigate to _Home_ and when you click on `Movies Recommended` card, you can see the list of movies you have recommended and if you want you can remove it from the list. When you click on `Movies Reviewed` you can see all your reviews corresponding to all the movies you reviewed. You can also click on `Your Followers` to see all the fans who like you and follow you.
+***
+* Click on _Logout_ tab to continue as another user.
+
+### Advertisement Recruiter
+* Login as Advertisement Recruiter, and you will be navigated to your Home Page which will show you a card in which you can see the actors you have recruited, which is initally empty.
+* When you click on _Search Actor_, you can recruit the already loaded popular actors by clicking the `Recruit` button or search for actors of your likings and recruit them.
+***
+> [USER SEARCHES FOR A LIST OF DOMAIN OBJECTS THAT MATCH A CRITERIA]
+* Advertisement Recruiter can also search for movies and actors.
+***
+> [USER VIEWS ALL DOMAIN OBJECTS RELATED TO USER]
+* Then, navigate to _Home_ tab and check out the `Actors Recruited` card to see all the actors you have recruited. If you want, you can remove any actor from this list too.
+***
+* Click on _Logout_ tab to continue as another user.
+
+### Theatre Manager
+* Login as Theatre Manager, and you will be navigated to your Home Page which will show you a card in which you can see the theatres you are managing, which is initally empty.
+* When you click on _Register a Theatre_, you will be given a form to fill up. You will be asked to enter the name of the theatre, location of the theatre, and the movie which will be showing in the theatre screen. The list of movies which you will be shown in the dropdown are the current now playing movies at this time.
+***
+> [USER SEARCHES FOR A LIST OF DOMAIN OBJECTS THAT MATCH A CRITERIA]
+* The Theatre Manager also go to _Search Movie_ tab and see the release status for any searched movie, so as to plan ahead. They can also search for any actor by clicking on _Search Actor_.
+***
+> [USER VIEWS ALL DOMAIN OBJECTS RELATED TO USER]
+* After registering the theatre, you can go to your _Home_ tab and click on `Managed Theatres` and view all the theatres registered under you.
+***
+* Click on _Logout_ tab to logout and become an anonymous user again.
+
