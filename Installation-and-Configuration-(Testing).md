@@ -214,7 +214,7 @@ VALUES
 * Then, navigate to _Home_ and when you click on `Movies Recommended` card, you can see the list of movies you have recommended and if you want you can remove it from the list. When you click on `Movies Reviewed` you can see all your reviews corresponding to all the movies you reviewed.
 ***
 > [A USER VIEWS ALL OTHER USERS RELATED TO THE USER]
-You can also click on `Your Followers` to see all the fans who follow you.
+* You can also click on `Your Followers` to see all the fans who follow you.
 ***
 * Click on _Logout_ tab to continue as another user.
 
